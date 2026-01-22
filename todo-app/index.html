@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow | Modern To-Do List</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✓</text></svg>">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-tasks"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>TaskFlow</h1>
+                    <p>Your Personal Productivity Hub</p>
+                </div>
+            </div>
+            <div class="stats">
+                <div class="stat-card">
+                    <span class="stat-number" id="totalTasks">0</span>
+                    <span class="stat-label">Total Tasks</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="completedTasks">0</span>
+                    <span class="stat-label">Completed</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="pendingTasks">0</span>
+                    <span class="stat-label">Pending</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main App Container -->
+        <main class="app-container">
+            <!-- Input Section -->
+            <div class="input-section">
+                <div class="input-container">
+                    <div class="input-wrapper">
+                        <input type="text" id="taskInput" placeholder="What needs to be done?" maxlength="100">
+                        <div class="input-actions">
+                            <button class="btn btn-primary" id="addTaskBtn">
+                                <i class="fas fa-plus"></i>
+                                <span>Add Task</span>
+                            </button>
+                            <button class="btn btn-secondary" id="clearAllBtn">
+                                <i class="fas fa-trash-alt"></i>
+                                <span>Clear All</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="input-hint">
+                        <i class="fas fa-lightbulb"></i>
+                        <span>Press Enter to add a task • Maximum 100 characters</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Task Filters -->
+            <div class="filter-section">
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">
+                        <i class="fas fa-list"></i>
+                        <span>All Tasks</span>
+                    </button>
+                    <button class="filter-btn" data-filter="pending">
+                        <i class="fas fa-clock"></i>
+                        <span>Pending</span>
+                    </button>
+                    <button class="filter-btn" data-filter="completed">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Completed</span>
+                    </button>
+                </div>
+                <div class="search-container">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchInput" placeholder="Search tasks...">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tasks Container -->
+            <div class="tasks-section">
+                <div class="tasks-header">
+                    <h2><i class="fas fa-clipboard-list"></i> Your Tasks</h2>
+                    <div class="sort-options">
+                        <button class="sort-btn" id="sortDateBtn">
+                            <i class="fas fa-calendar"></i>
+                            <span>Sort by Date</span>
+                        </button>
+                        <button class="sort-btn" id="sortPriorityBtn">
+                            <i class="fas fa-star"></i>
+                            <span>Sort by Priority</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tasks List -->
+                <div class="tasks-list" id="tasksList">
+                    <!-- Empty State -->
+                    <div class="empty-state" id="emptyState">
+                        <div class="empty-icon">
+                            <i class="fas fa-clipboard-check"></i>
+                        </div>
+                        <h3>No tasks yet!</h3>
+                        <p>Add your first task using the input field above.</p>
+                        <button class="btn btn-outline" id="addExampleBtn">
+                            <i class="fas fa-magic"></i>
+                            Add Example Tasks
+                        </button>
+                    </div>
+
+                    <!-- Tasks will be dynamically inserted here -->
+                </div>
+
+                <!-- Tasks Summary -->
+                <div class="tasks-summary">
+                    <div class="summary-content">
+                        <div class="summary-item">
+                            <i class="fas fa-calendar-day"></i>
+                            <div>
+                                <span class="summary-label">Today's Date</span>
+                                <span class="summary-value" id="currentDate"></span>
+                            </div>
+                        </div>
+                        <div class="summary-item">
+                            <i class="fas fa-chart-line"></i>
+                            <div>
+                                <span class="summary-label">Productivity</span>
+                                <span class="summary-value" id="productivityRate">0%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Task Priority Options (Hidden by default) -->
+            <div class="priority-section">
+                <h3><i class="fas fa-flag"></i> Task Priority</h3>
+                <div class="priority-options">
+                    <button class="priority-btn" data-priority="low">
+                        <i class="fas fa-flag"></i>
+                        <span>Low</span>
+                    </button>
+                    <button class="priority-btn active" data-priority="medium">
+                        <i class="fas fa-flag"></i>
+                        <span>Medium</span>
+                    </button>
+                    <button class="priority-btn" data-priority="high">
+                        <i class="fas fa-flag"></i>
+                        <span>High</span>
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-info-circle"></i> About TaskFlow</h3>
+                    <p>A modern, responsive to-do list app designed to boost your productivity. Features include task prioritization, search, filters, and persistent storage.</p>
+                </div>
+                <div class="footer-section">
+                    <h3><i class="fas fa-bolt"></i> Quick Tips</h3>
+                    <ul class="tips-list">
+                        <li>Press Enter to quickly add tasks</li>
+                        <li>Click on a task to mark it as completed</li>
+                        <li>Use priority flags for important tasks</li>
+                        <li>Tasks are automatically saved</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3><i class="fas fa-shield-alt"></i> Data Security</h3>
+                    <p>All your tasks are stored locally in your browser. No data is sent to any server. Your privacy is guaranteed.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 TaskFlow • Made with <i class="fas fa-heart"></i> for productivity enthusiasts</p>
+                <div class="footer-links">
+                    <button class="footer-link" id="exportBtn">
+                        <i class="fas fa-download"></i> Export Tasks
+                    </button>
+                    <button class="footer-link" id="importBtn">
+                        <i class="fas fa-upload"></i> Import Tasks
+                    </button>
+                    <button class="footer-link" id="resetBtn">
+                        <i class="fas fa-redo"></i> Reset App
+                    </button>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Toast Notification -->
+        <div class="toast" id="toast">
+            <div class="toast-content">
+                <i class="fas fa-check-circle" id="toastIcon"></i>
+                <span id="toastMessage">Task added successfully!</span>
+            </div>
+            <button class="toast-close" id="toastClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <!-- Confirmation Modal -->
+        <div class="modal" id="confirmationModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="fas fa-exclamation-triangle"></i> Confirm Action</h3>
+                    <button class="modal-close" id="modalClose">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <p id="modalMessage">Are you sure you want to delete this task?</p>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" id="modalCancel">Cancel</button>
+                    <button class="btn btn-danger" id="modalConfirm">Confirm</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
